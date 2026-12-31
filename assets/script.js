@@ -325,8 +325,8 @@ document.addEventListener('keydown', function(e) {
 });
 
 // ============ INITIALIZE ============
-console.log('🎨 GilAM Factory - Premium Website Launched Successfully!');
-console.log('🌐 Visit us: www.gilam.uz');
+console.log('🎨 Crystal Carpet - Premium Website Launched Successfully!');
+console.log('🌐 Visit us: www.crystalcarpet.uz');
 console.log('📞 Contact: +998 71 123-45-67');
 console.log('🌙 Dark mode supported');
 console.log('📱 Fully responsive design');
