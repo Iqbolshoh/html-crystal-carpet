@@ -228,6 +228,8 @@ nav.scrolled {
     cursor: pointer;
     gap: 6px;
     padding: 5px;
+    background: none;
+    border: 0;
 }
 
 .hamburger span {
@@ -1303,6 +1305,10 @@ footer {
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     
     .slider-dots { bottom: 3rem; right: 1.5rem; }
+
+    /* Keep the hero content clear of the fixed navbar and the stats */
+    .hero { padding: 6rem 0 3rem; }
+    .scroll-indicator { display: none; }
 }
 
 @media (max-width: 480px) {

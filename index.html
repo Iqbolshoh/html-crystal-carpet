@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crystal Carpet - Premium Carpet Manufacturing Factory</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="./assets/style.css">
 </head>
@@ -36,11 +35,11 @@
                 <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
                     <i class="bi bi-moon-stars-fill"></i>
                 </button>
-                <div class="hamburger" id="hamburger">
+                <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
             </div>
         </div>
     </nav>
@@ -261,7 +260,7 @@
                 </div>
             </div>
             <div class="gallery-item reveal">
-                <img src="https://images.unsplash.com/photo-1604574116760-ebbac052e5df?w=600&h=400&fit=crop" alt="Restaurant">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop" alt="Restaurant">
                 <div class="gallery-overlay">
                     <h4>Fine Dining Restaurant</h4>
                     <p>Elegant interior solution</p>
@@ -453,8 +452,8 @@
                 <h4>Newsletter</h4>
                 <p>Subscribe to receive updates on new collections, special offers, and design inspiration.</p>
                 <form class="newsletter-form">
-                    <input type="email" placeholder="Your email address">
-                    <button type="submit"><i class="bi bi-send-fill"></i></button>
+                    <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+                    <button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
                 </form>
             </div>
         </div>
@@ -464,7 +463,7 @@
     </footer>
 
     <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top">
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
         <i class="bi bi-arrow-up-short"></i>
     </button>
 
