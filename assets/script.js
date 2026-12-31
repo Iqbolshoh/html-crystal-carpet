@@ -96,16 +96,19 @@ function updateActiveSection() {
     });
 }
 
+function setMenuOpen(open) {
+    hamburger.classList.toggle('active', open);
+    navLinks.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
 hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('active');
+    setMenuOpen(!navLinks.classList.contains('active'));
 });
 
 document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
 });
 
 backToTop.addEventListener('click', () => {
@@ -221,10 +224,19 @@ function showNotification(message, type = 'success') {
 // ============ SMOOTH SCROLL ============
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        
+        const href = this.getAttribute('href');
+
+        // A bare "#" is not a valid selector: scroll to the top instead of throwing.
+        if (href === '#') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const target = document.querySelector(href);
+
         if (target) {
+            e.preventDefault();
             const offset = 80;
             const targetPosition = target.offsetTop - offset;
             
@@ -273,6 +285,9 @@ document.querySelectorAll('.gallery-item').forEach(item => {
         
         // Simple lightbox effect
         const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-label', title);
         lightbox.style.cssText = `
             position: fixed;
             inset: 0;
@@ -286,11 +301,20 @@ document.querySelectorAll('.gallery-item').forEach(item => {
             animation: fadeIn 0.3s ease;
         `;
         
-        lightbox.innerHTML = `
-            <img src="${imgSrc}" style="max-width: 90%; max-height: 70vh; border-radius: 20px;">
-            <h3 style="color: white; margin-top: 2rem; font-size: 1.5rem;">${title}</h3>
-            <p style="color: #ccc; margin-top: 0.5rem;">${desc}</p>
-        `;
+        const image = document.createElement('img');
+        image.src = imgSrc;
+        image.alt = title;
+        image.style.cssText = 'max-width: 90%; max-height: 70vh; border-radius: 20px;';
+
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        heading.style.cssText = 'color: white; margin-top: 2rem; font-size: 1.5rem;';
+
+        const caption = document.createElement('p');
+        caption.textContent = desc;
+        caption.style.cssText = 'color: #ccc; margin-top: 0.5rem;';
+
+        lightbox.append(image, heading, caption);
         
         lightbox.addEventListener('click', () => {
             lightbox.remove();
@@ -306,21 +330,23 @@ if (newsletterForm) {
     newsletterForm.addEventListener('submit', function(e) {
         e.preventDefault();
         const email = this.querySelector('input').value.trim();
-        
-        if (email) {
-            showNotification('Thank you for subscribing to our newsletter!', 'success');
-            this.reset();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showNotification('Please enter a valid email address!', 'error');
+            return;
         }
+
+        showNotification('Thank you for subscribing to our newsletter!', 'success');
+        this.reset();
     });
 }
 
 // ============ KEYBOARD NAVIGATION ============
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
-        const lightbox = document.querySelector('div[style*="position: fixed"][style*="background: rgba(0,0,0,0.9)"]');
-        if (lightbox) {
-            lightbox.remove();
-        }
+        // The old inline-style selector never matched (browsers normalise "rgba(0,0,0,0.9)").
+        document.querySelectorAll('.lightbox').forEach(lightbox => lightbox.remove());
+        setMenuOpen(false);
     }
 });
 
